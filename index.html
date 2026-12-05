@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SafarSetu Taxi Demo</title>
+<style>
+:root{color-scheme:light}body{margin:0}[hidden]{display:none!important}
+/* phone-width app column, tabs for three roles */
+:root{--bg:#eef4f3;--card:#fff;--fg:#10292b;--mut:#52696b;--line:#cfdedc;--acc:#0b6e69;--on:#fff;--sun:#f2b705;--sunfg:#2b2000;--red:#b3261e}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1819;--card:#142526;--fg:#e6f2f0;--mut:#9ab5b3;--line:#284244;--acc:#4fc3b8;--on:#06201e;--red:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1819;--card:#142526;--fg:#e6f2f0;--mut:#9ab5b3;--line:#284244;--acc:#4fc3b8;--on:#06201e;--red:#ff8a80;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+main{max-width:430px;margin:auto;padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{margin:0;font-size:26px}h2{font-size:17px;margin:18px 0 8px}p{margin:4px 0}.m{color:var(--mut);font-size:13px}
+nav{display:flex;gap:6px;margin:12px 0}nav button{flex:1}
+button,select,input{font:inherit;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:10px;min-width:0}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--sun)}
+.on,.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:600}
+.go{width:100%;margin-top:10px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+label{display:block;font-size:13px;color:var(--mut);margin-top:8px}label>*{display:block;width:100%;box-sizing:border-box;margin-top:3px}
+.r{display:flex;justify-content:space-between;align-items:center;gap:10px}.r>*{min-width:0}
+.pick{display:block;width:100%;text-align:left;margin-bottom:8px}.pick.on small{color:var(--on)}small{color:var(--mut)}
+.tag{background:var(--sun);color:var(--sunfg);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}
+.road{position:relative;height:6px;background:var(--line);border-radius:9px;margin:26px 12px}
+.road i{position:absolute;top:-11px;left:0;width:36px;height:28px;margin-left:-18px;background:var(--sun);color:var(--sunfg);border-radius:8px;font:700 10px/28px system-ui;text-align:center;font-style:normal;transition:left 1s linear}
+.sos{color:var(--red);border-color:var(--red);width:100%;margin-top:8px;font-weight:700}
+
+.hero{background:linear-gradient(135deg,#073f46,#0b6e69 60%,#159a86);color:#fff;border-radius:20px;padding:18px;margin:12px 0}.hero h2{margin:0 0 4px;font-size:22px}.hero svg{display:block;width:100%;height:70px;margin-top:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chips button{padding:6px 12px;border-radius:99px;font-size:13px}
+.pk{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pk button{text-align:left;padding:0;overflow:hidden;border-radius:14px}.pk b,.pk small{display:block;padding:0 10px}.pk small{padding-bottom:10px}.art{display:block;height:64px;margin-bottom:8px;background:linear-gradient(160deg,var(--sun),#e5672f 45%,#0b6e69 46%)}
+.map{display:block;width:100%;height:170px;border-radius:12px;background:var(--bg);margin:10px 0}
+ol{padding-left:20px;margin:8px 0}.bars{display:flex;align-items:flex-end;gap:8px;height:130px}.bars div{flex:1;text-align:center;font-size:11px;color:var(--mut)}.bars i{display:block;background:var(--acc);border-radius:5px 5px 0 0;margin-top:3px}
+.bn{display:flex;gap:6px;margin-bottom:10px}.bn button{flex:1;font-size:13px;padding:7px}
+.msg{background:var(--bg);border-radius:10px;padding:6px 10px;margin:5px 0;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<div class="r"><h1>SafarSetu</h1><span class="tag">DEMO</span></div>
+<p class="m">Tourism taxi app. Rate, driver, rating aur aankde sab example hain. Koi asli booking, payment ya message nahi hota.</p>
+<nav id="nav"></nav><div id="v"></div>
+</main>
+<script src="kb.js"></script>
+<script>
+const BOT_URL=""; // backend chalane par yahan uska /ask URL likhein
+const trips=[["Bhopal","Sanchi",50],["Bhopal","Bhimbetka",45],["Indore","Ujjain",55],["Jaipur","Ajmer",135],["Delhi","Agra",230]];
+const packs=[["Sanchi Heritage",0,"1 din",["Bhopal se pickup","Sanchi Stupa","Udayagiri gufayein","Wapas Bhopal"]],["Bhimbetka Day",1,"1 din",["Bhopal se pickup","Bhimbetka shailchitra","Bhojpur mandir","Wapas Bhopal"]],["Mahakal Darshan",2,"1 din",["Indore se pickup","Mahakaleshwar","Kal Bhairav","Ram Ghat"]],["Taj Trip",4,"1 din",["Delhi se pickup","Taj Mahal","Agra Fort","Wapas Delhi"]]];
+const cars=[["Hatchback",4,11],["Sedan",4,13],["SUV",6,18],["Traveller",12,26]];
+const ex={guide:["Tour guide",800],seat:["Child seat",200]};
+let s={tab:0,page:"home",step:"search",t:0,c:1,round:false,date:"",pay:"Cash",add:{},coupon:false,bk:null,hist:[],chat:[],bot:[],stars:0,msg:"",pk:null,on:true,ok:{}},timer;
+const $=id=>document.getElementById(id),rs=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const km=()=>trips[s.t][2]*(s.round?2:1),name=t=>trips[t][0]+" → "+trips[t][1];
+function bill(c=s.c){const base=km()*cars[c][2],da=300,add=Object.keys(ex).reduce((a,k)=>a+(s.add[k]?ex[k][1]:0),0),off=s.coupon?Math.min(base*.1,250):0,gst=(base+da+add-off)*.05;return{base,da,add,off,gst,total:Math.round(base+da+add-off+gst)}}
+const row=(a,b)=>`<div class="r"><span class="m">${a}</span><b>${b}</b></div>`;
+const btn=(a,t,i="",cl="go")=>`<button class="${cl}" data-a="${a}" data-i="${i}">${t}</button>`;
+const ghost=(a,t)=>`<button class="go" style="background:none;color:var(--fg)" data-a="${a}">${t}</button>`;
+const map=p=>`<svg class="map" viewBox="0 0 360 170" role="img" aria-label="Demo route map"><path d="M0 40H360M0 120H360M80 0V170M260 0V170" stroke="var(--line)" stroke-width="8" fill="none"/><path id="path" d="M30 135C100 135 90 55 180 75S270 120 325 35" stroke="var(--acc)" stroke-width="5" fill="none"/><circle cx="30" cy="135" r="8" fill="var(--acc)"/><circle cx="325" cy="35" r="8" fill="var(--red)"/><text x="18" y="160" font-size="12" fill="var(--fg)">${trips[s.bk.t][0]}</text><text x="345" y="20" text-anchor="end" font-size="12" fill="var(--fg)">${trips[s.bk.t][1]}</text><g id="car"><circle r="13" fill="var(--sun)"/><text text-anchor="middle" y="4" font-size="9" font-weight="700" fill="#2b2000">TAXI</text></g></svg>`;
+function place(){const p=$("path");if(!p||!s.bk)return;const q=p.getPointAtLength(p.getTotalLength()*s.bk.p/100);$("car").setAttribute("transform",`translate(${q.x},${q.y})`)}
+const stage=()=>{const b=s.bk;return b.state=="new"?"Driver ke accept karne ka intezaar (Driver tab kholein)":b.state=="acc"?"Driver aa raha hai. Driver tab se trip start karein.":b.state=="run"?`Safar jaari: ${b.p}% · lagbhag ${Math.ceil(b.km*(100-b.p)/100)} km baaki`:"Manzil aa gayi."};
+function home(){return `<div class="hero"><h2>India ghoomiye, apni taxi mein</h2><p>Outstation, round trip aur tour package</p><svg viewBox="0 0 300 70" aria-hidden="true"><path d="M0 70 55 20 100 70 160 8 225 70 260 35 300 70Z" fill="#ffffff2e"/><circle cx="262" cy="14" r="10" fill="#f2b705"/></svg></div>
+<div class="c"><label>Route<select id="t">${trips.map((x,i)=>`<option value="${i}" ${i==s.t?"selected":""}>${name(i)} (${x[2]} km)</option>`).join("")}</select></label><label>Trip<select id="r"><option value="0">One way</option><option value="1" ${s.round?"selected":""}>Round trip</option></select></label><label>Date<input id="d" type="date" value="${s.date}"></label>${btn("cars","Gaadi dekhein")}</div>
+<h2>Tour packages</h2><div class="pk">${packs.map((p,i)=>`<button data-a="pack" data-i="${i}"><span class="art"></span><b>${p[0]}</b><small>${p[2]} · ${trips[p[1]][0]} se</small></button>`).join("")}</div>`}
+function book(){
+ if(s.step=="pack"){const p=packs[s.pk];return `<div class="c"><h2 style="margin-top:0">${p[0]}</h2><ol>${p[3].map(x=>`<li>${x}</li>`).join("")}</ol>${btn("usepack","Gaadi chunein")}${ghost("home","Wapas")}</div>`}
+ if(s.step=="cars")return `<h2>${name(s.t)} · ${km()} km</h2>${cars.map((x,i)=>`<button class="pick ${i==s.c?"on":""}" data-a="car" data-i="${i}"><span class="r"><span><b>${x[0]}</b><br><small>${x[1]} seat · AC · ${rs(x[2])}/km</small></span><b>${rs(bill(i).total)}</b></span></button>`).join("")}
+ <div class="chips">${Object.keys(ex).map(k=>btn("add",`${s.add[k]?"✓ ":"+ "}${ex[k][0]} ${rs(ex[k][1])}`,k,s.add[k]?"on":"")).join("")}${btn("coupon",s.coupon?"✓ SAFAR10 laga":"Coupon SAFAR10","",s.coupon?"on":"")}</div>
+ <div class="c">${(b=>row("Kiraya",rs(b.base))+row("Driver allowance",rs(b.da))+row("Extra",rs(b.add))+row("Discount","− "+rs(b.off))+row("GST 5% (example)",rs(b.gst))+row("Total",rs(b.total)))(bill())}<p class="m">Toll aur parking alag.</p><label>Payment<select id="pay">${["Cash","UPI","Card"].map(x=>`<option ${s.pay==x?"selected":""}>${x}</option>`).join("")}</select></label>${btn("book","Book karein")}${ghost("home","Wapas")}</div>`;
+ return home()}
+function trip(){const b=s.bk;if(!b)return `<div class="c"><b>Abhi koi trip nahi</b><p class="m">Home se booking karein.</p></div>`;
+ return `<div class="c"><div class="r"><b>${name(b.t)}</b><span class="tag">${{new:"Requested",acc:"Accepted",run:"On trip",done:"Completed"}[b.state]}</span></div>${map()}<p class="m" id="st">${stage()}</p>${row("Gaadi",b.car)}${row("Driver","Ramesh (example)")}${row("Fare",rs(b.total)+" · "+b.pay)}${row("Trip OTP","4821")}
+ ${b.state=="done"?`<h2>Driver ko rating dein</h2><div class="chips">${[1,2,3,4,5].map(n=>btn("star",n<=s.stars?"★":"☆",n,n<=s.stars?"on":"")).join("")}</div>`:`<h2>Driver se chat (demo)</h2>${s.chat.map(m=>`<div class="msg">${m}</div>`).join("")}<div class="chips">${["Kahan ho?","Gate par aaiye"].map(q=>btn("chat",q,q,"")).join("")}</div>${btn("sos","SOS","","sos")}<p class="m">${s.msg}</p>`}</div>`}
+function history(){return `<h2>Meri trips</h2>${s.hist.length?s.hist.map(b=>`<div class="c">${row(name(b.t),rs(b.total))}<p class="m">${b.car} · ${b.date||"Date nahi chuni"}</p></div>`).join(""):`<div class="c"><p class="m">Poori hui trip yahan dikhegi.</p></div>`}`}
+function customer(){const pg={home:()=>s.step=="search"?home():book(),trip,history,bot}[s.page]();return `<div class="bn">${[["home","Home"],["trip","Live trip"],["history","History"],["bot","AI Help"]].map(x=>btn("page",x[1],x[0],s.page==x[0]?"on":"")).join("")}</div>${pg}`}
+const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cityAlias={Bhopal:["bhopal","भोपाल"],Indore:["indore","इंदौर"],Jaipur:["jaipur","जयपुर"],Delhi:["delhi","dilli","दिल्ली"]};
+const carAlias={Hatchback:["hatchback"],Sedan:["sedan"],SUV:["suv"],Traveller:["traveller","traveler"]};
+const find=(map,q)=>Object.keys(map).find(k=>map[k].some(w=>q.includes(w)));
+function free(city,car){const b=s.bk,used=b&&b.state!="done"&&trips[b.t][0]==city&&b.car==car?1:0;return Math.max(0,KB.fleet[city][car]-used)}
+function answer(text){const q=text.toLowerCase(),words=q.split(/[^a-z]+/),city=find(cityAlias,q),car=find(carAlias,q);
+ const hit=KB.faq.map(f=>[f.k.filter(k=>words.includes(k)).length,f.a]).sort((a,b)=>b[0]-a[0])[0];
+ const avail=/avail|avl|khali|milegi|milega|cab|taxi|gaadi|gadi/.test(q);
+ if(hit[0]&&!(city&&(avail||car)))return hit[1];
+ if(city){const list=(car?[car]:Object.keys(carAlias)).map(c=>`${c}: ${free(city,c)?free(city,c)+" available":"available nahi"}`);return `${city} mein abhi (demo data): ${list.join(", ")}. Date ke hisaab se check nahi hota.`}
+ if(avail||car)return "Kis shehar mein cab chahiye? Demo data: "+Object.keys(KB.fleet).join(", ")+". Doosre shehar ka data nahi hai.";
+ return "Iska jawab mere data mein nahi hai. Cab availability, kiraya, payment, cancellation, package ya safety poochhein."}
+async function ask(text){text=text.trim().slice(0,200);if(!text)return;s.bot.push(["Aap",text]);let a;
+ if(BOT_URL){try{const r=await fetch(BOT_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:text})});if(!r.ok)throw 0;a=(await r.json()).answer}catch(e){a="(Server se jawab nahi mila, demo data se) "+answer(text)}}else a=answer(text);
+ s.bot.push(["Bot",a]);draw();const i=$("q");if(i)i.focus()}
+function bot(){return `<div class="c"><h2 style="margin-top:0">Cab availability bot</h2>${s.bot.map(m=>`<div class="msg"><b>${m[0]}:</b> ${esc(m[1])}</div>`).join("")}<div class="chips">${["Bhopal me SUV available hai?","Jaipur me cab hai?","Cancel kaise kare?"].map(x=>btn("ask",x,x,"")).join("")}</div><form id="f"><label>Sawal likhein<input id="q" maxlength="200" autocomplete="off"></label><button class="go">Poochhein</button></form></div>`}
+document.addEventListener("submit",e=>{e.preventDefault();if(e.target.id=="f")ask($("q").value)});
+function driver(){const b=s.bk,done=s.hist.reduce((a,x)=>a+x.total*.8,0);
+ return `<div class="c r"><span><b>Ramesh (example)</b><br><small>${s.on?"Online":"Offline"}</small></span>${btn("duty",s.on?"Offline jayein":"Online aayein","","")}</div><div class="c">${row("Is demo ki kamai",rs(done))}${row("Trips",s.hist.length)}</div>${!s.on?"":!b||b.state=="done"?`<div class="c"><p class="m">Nayi request nahi hai. Customer tab se booking karein.</p></div>`:`<div class="c"><b>${b.state=="new"?"Nayi booking request":"Current trip"}</b>${row("Route",name(b.t))}${row("Distance",b.km+" km")}${row("Driver ko (80%)",rs(b.total*.8))}${map()}<p class="m" id="st">${stage()}</p>${b.state=="new"?btn("acc","Accept")+ghost("rej","Reject"):b.state=="acc"?`<label>Customer ka OTP (4821)<input id="otp" inputmode="numeric" maxlength="4"></label>${btn("start","Trip start karein")}<p class="m">${s.msg}</p>`:""}</div>`}`}
+function admin(){const w=[12,18,15,22,19,31,28],extra=s.hist.reduce((a,x)=>a+x.total,0);
+ return `<div class="pk">${[["Bookings aaj",28+s.hist.length],["Active taxi",12],["Fare aaj",rs(64200+extra)],["Commission 20%",rs((64200+extra)*.2)]].map(x=>`<div class="c" style="margin:0"><small>${x[0]}</small><b style="font-size:20px">${x[1]}</b></div>`).join("")}</div>
+ <h2>Hafte ki bookings (example)</h2><div class="c bars">${w.map((n,i)=>`<div>${n}<i style="height:${n*3}px"></i>${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][i]}</div>`).join("")}</div>
+ <h2>Rate control</h2><div class="c">${cars.map((x,i)=>`<div class="r" style="margin:5px 0"><span>${x[0]} · ${rs(x[2])}/km</span><span>${btn("rate","−",i+":-1","")} ${btn("rate","+",i+":1","")}</span></div>`).join("")}</div>
+ <h2>Driver approval</h2>${["Suresh · Sedan","Imran · SUV"].map((n,i)=>`<div class="c r"><span>${n}<br><small>Example driver</small></span>${btn("ok",s.ok[i]?"Approved":"Approve",i,s.ok[i]?"on":"")}</div>`).join("")}`}
+function draw(){$("nav").innerHTML=["Customer","Driver","Admin"].map((n,i)=>btn("tab",n,i,i==s.tab?"on":"")).join("");$("v").innerHTML=[customer,driver,admin][s.tab]();place()}
+function run(){clearInterval(timer);timer=setInterval(()=>{const b=s.bk;b.p+=5;if(b.p>=100){clearInterval(timer);b.state="done";s.hist.unshift(b);draw()}else{place();if($("st"))$("st").textContent=stage()}},1000)}
+document.addEventListener("click",e=>{const el=e.target.closest("[data-a]");if(!el)return;const a=el.dataset.a,v=el.dataset.i,i=+v;
+ if($("pay"))s.pay=$("pay").value;
+ if(a=="tab"){s.tab=i;s.msg=""}
+ if(a=="page"){s.page=v;s.step="search"}
+ if(a=="home")s.step="search";
+ if(a=="cars"){s.t=+$("t").value;s.round=$("r").value=="1";s.date=$("d").value;s.step="cars"}
+ if(a=="pack"){s.pk=i;s.step="pack"}
+ if(a=="usepack"){s.t=packs[s.pk][1];s.round=true;s.step="cars"}
+ if(a=="car")s.c=i;if(a=="add")s.add[v]=!s.add[v];if(a=="coupon")s.coupon=!s.coupon;
+ if(a=="book"){if(s.bk&&s.bk.state=="run")clearInterval(timer);s.bk={t:s.t,km:km(),car:cars[s.c][0],total:bill().total,pay:s.pay,date:s.date,state:"new",p:0};s.chat=[];s.stars=0;s.msg="";s.page="trip";s.step="search"}
+ if(a=="chat")s.chat.push("Aap: "+v,"Driver (auto reply): "+(v=="Kahan ho?"?"5 minute mein pahunch raha hoon.":"Ji, aa raha hoon."));
+ if(a=="ask"){ask(v);return}
+ if(a=="star")s.stars=i;
+ if(a=="sos")s.msg="Demo: kuch nahi bheja gaya. Asli app mein helpline ko location jayegi.";
+ if(a=="duty")s.on=!s.on;
+ if(a=="acc"){s.bk.state="acc";s.msg=""}
+ if(a=="rej"){s.bk=null}
+ if(a=="start"){if($("otp").value=="4821"){s.bk.state="run";s.msg="";run()}else s.msg="OTP galat hai. 4821 likhein."}
+ if(a=="rate"){const[c,d]=v.split(":").map(Number);cars[c][2]=Math.max(5,cars[c][2]+d)}
+ if(a=="ok")s.ok[i]=true;
+ draw()});
+draw();
+</script>
+</body>
+</html>
