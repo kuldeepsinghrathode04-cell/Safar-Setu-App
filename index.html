@@ -2,123 +2,157 @@
 <html lang="hi-Latn">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SafarSetu Taxi Demo</title>
 <style>
-:root{color-scheme:light}body{margin:0}[hidden]{display:none!important}
-/* phone-width app column, tabs for three roles */
-:root{--bg:#eef4f3;--card:#fff;--fg:#10292b;--mut:#52696b;--line:#cfdedc;--acc:#0b6e69;--on:#fff;--sun:#f2b705;--sunfg:#2b2000;--red:#b3261e}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1819;--card:#142526;--fg:#e6f2f0;--mut:#9ab5b3;--line:#284244;--acc:#4fc3b8;--on:#06201e;--red:#ff8a80;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0c1819;--card:#142526;--fg:#e6f2f0;--mut:#9ab5b3;--line:#284244;--acc:#4fc3b8;--on:#06201e;--red:#ff8a80;color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
-main{max-width:430px;margin:auto;padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1{margin:0;font-size:26px}h2{font-size:17px;margin:18px 0 8px}p{margin:4px 0}.m{color:var(--mut);font-size:13px}
-nav{display:flex;gap:6px;margin:12px 0}nav button{flex:1}
-button,select,input{font:inherit;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:10px;min-width:0}
-button{cursor:pointer}:focus-visible{outline:3px solid var(--sun)}
-.on,.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:600}
-.go{width:100%;margin-top:10px}
-.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
-label{display:block;font-size:13px;color:var(--mut);margin-top:8px}label>*{display:block;width:100%;box-sizing:border-box;margin-top:3px}
-.r{display:flex;justify-content:space-between;align-items:center;gap:10px}.r>*{min-width:0}
-.pick{display:block;width:100%;text-align:left;margin-bottom:8px}.pick.on small{color:var(--on)}small{color:var(--mut)}
-.tag{background:var(--sun);color:var(--sunfg);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}
-.road{position:relative;height:6px;background:var(--line);border-radius:9px;margin:26px 12px}
-.road i{position:absolute;top:-11px;left:0;width:36px;height:28px;margin-left:-18px;background:var(--sun);color:var(--sunfg);border-radius:8px;font:700 10px/28px system-ui;text-align:center;font-style:normal;transition:left 1s linear}
-.sos{color:var(--red);border-color:var(--red);width:100%;margin-top:8px;font-weight:700}
-
-.hero{background:linear-gradient(135deg,#073f46,#0b6e69 60%,#159a86);color:#fff;border-radius:20px;padding:18px;margin:12px 0}.hero h2{margin:0 0 4px;font-size:22px}.hero svg{display:block;width:100%;height:70px;margin-top:8px}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chips button{padding:6px 12px;border-radius:99px;font-size:13px}
-.pk{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pk button{text-align:left;padding:0;overflow:hidden;border-radius:14px}.pk b,.pk small{display:block;padding:0 10px}.pk small{padding-bottom:10px}.art{display:block;height:64px;margin-bottom:8px;background:linear-gradient(160deg,var(--sun),#e5672f 45%,#0b6e69 46%)}
-.map{display:block;width:100%;height:170px;border-radius:12px;background:var(--bg);margin:10px 0}
-ol{padding-left:20px;margin:8px 0}.bars{display:flex;align-items:flex-end;gap:8px;height:130px}.bars div{flex:1;text-align:center;font-size:11px;color:var(--mut)}.bars i{display:block;background:var(--acc);border-radius:5px 5px 0 0;margin-top:3px}
-.bn{display:flex;gap:6px;margin-bottom:10px}.bn button{flex:1;font-size:13px;padding:7px}
-.msg{background:var(--bg);border-radius:10px;padding:6px 10px;margin:5px 0;font-size:13px}
+:root{--bg:#eef2f6;--card:#fff;--fg:#12263d;--mut:#55677c;--line:#d3dde8;--navy:#12355b;--acc:#0f6f64;--on:#fff;--warn:#f4a261;--warnfg:#33190a;--red:#b8432a}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1522;--card:#132235;--fg:#e8eef6;--mut:#9fb2c8;--line:#2a3f58;--navy:#0f2c4c;--acc:#4cc7b6;--on:#05201c;--red:#ff9478;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1522;--card:#132235;--fg:#e8eef6;--mut:#9fb2c8;--line:#2a3f58;--navy:#0f2c4c;--acc:#4cc7b6;--on:#05201c;--red:#ff9478;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 "Noto Sans",system-ui,sans-serif}
+main{max-width:460px;margin:auto;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{background:var(--navy);color:#fff;border-radius:14px;padding:12px 14px}header h1{margin:0;font-size:22px}header p{margin:2px 0 0;font-size:12px}
+h2{font-size:17px;margin:14px 0 8px}p{margin:5px 0}.m,small{color:var(--mut);font-size:13px}
+button,select,input{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px;min-height:44px;min-width:0;box-sizing:border-box}
+input[type=checkbox]{min-height:0;width:auto;display:inline;margin-right:6px}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(--warn)}
+.tabs{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}.tabs button{flex:1;font-size:13px;padding:8px}
+.on,.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:600}.go{width:100%;margin-top:8px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:10px}
+label{display:block;font-size:13px;color:var(--mut);margin-top:8px}label>input:not([type=checkbox]),label>select{display:block;width:100%;margin-top:3px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.g>*{min-width:0}
+.r{display:flex;justify-content:space-between;gap:10px;align-items:center}.r>*{min-width:0}
+.tag{background:var(--warn);color:var(--warnfg);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}
+.bar{height:8px;background:var(--line);border-radius:9px;margin:10px 0}.bar i{display:block;height:8px;background:var(--acc);border-radius:9px}
+.sos{width:100%;background:var(--red);border-color:var(--red);color:#fff;font-weight:700;margin-top:10px;user-select:none;touch-action:none}
+.msg{background:var(--bg);border-radius:9px;padding:6px 10px;margin:5px 0;font-size:13px}.err{color:var(--red);font-weight:600}
 </style>
 </head>
 <body>
-<main>
-<div class="r"><h1>SafarSetu</h1><span class="tag">DEMO</span></div>
-<p class="m">Tourism taxi app. Rate, driver, rating aur aankde sab example hain. Koi asli booking, payment ya message nahi hota.</p>
-<nav id="nav"></nav><div id="v"></div>
-</main>
+<main><header><div class="r"><h1>SafarSetu</h1><span class="tag">DEMO</span></div><p id="sub"></p></header><div id="v"></div></main>
 <script src="kb.js"></script>
+<script src="engine.js"></script>
 <script>
-const BOT_URL=""; // backend chalane par yahan uska /ask URL likhein
-const trips=[["Bhopal","Sanchi",50],["Bhopal","Bhimbetka",45],["Indore","Ujjain",55],["Jaipur","Ajmer",135],["Delhi","Agra",230]];
-const packs=[["Sanchi Heritage",0,"1 din",["Bhopal se pickup","Sanchi Stupa","Udayagiri gufayein","Wapas Bhopal"]],["Bhimbetka Day",1,"1 din",["Bhopal se pickup","Bhimbetka shailchitra","Bhojpur mandir","Wapas Bhopal"]],["Mahakal Darshan",2,"1 din",["Indore se pickup","Mahakaleshwar","Kal Bhairav","Ram Ghat"]],["Taj Trip",4,"1 din",["Delhi se pickup","Taj Mahal","Agra Fort","Wapas Delhi"]]];
-const cars=[["Hatchback",4,11],["Sedan",4,13],["SUV",6,18],["Traveller",12,26]];
-const ex={guide:["Tour guide",800],seat:["Child seat",200]};
-let s={tab:0,page:"home",step:"search",t:0,c:1,round:false,date:"",pay:"Cash",add:{},coupon:false,bk:null,hist:[],chat:[],bot:[],stars:0,msg:"",pk:null,on:true,ok:{}},timer;
-const $=id=>document.getElementById(id),rs=n=>"₹"+Math.round(n).toLocaleString("en-IN");
-const km=()=>trips[s.t][2]*(s.round?2:1),name=t=>trips[t][0]+" → "+trips[t][1];
-function bill(c=s.c){const base=km()*cars[c][2],da=300,add=Object.keys(ex).reduce((a,k)=>a+(s.add[k]?ex[k][1]:0),0),off=s.coupon?Math.min(base*.1,250):0,gst=(base+da+add-off)*.05;return{base,da,add,off,gst,total:Math.round(base+da+add-off+gst)}}
+const BOT_URL=""; // server.py host karne ke baad uska /ask URL
+const D={ // en, hi
+sub:["Intercity taxi prototype. All people, rates and data are examples; nothing is booked, paid or sent.","Intercity taxi prototype. Sabhi log, rate aur data example hain; koi booking, payment ya message asli nahi."],
+book:["Book","Booking"],trip:["Trip","Safar"],hist:["History","Purani trips"],help:["AI Help","AI Madad"],
+from:["Route","Rasta"],type:["Trip type","Safar ka prakar"],one:["One way","Ek taraf"],round:["Round trip","Aana-jaana"],date:["Date","Tareekh"],ret:["Return date","Wapsi tareekh"],time:["Time","Samay"],
+pax:["Passengers","Yatri"],small:["Small bags","Chhote bag"],medium:["Medium bags","Medium bag"],large:["Large bags","Bade bag"],kg:["Luggage kg","Saman (kg)"],wheelchair:["Wheelchair","Wheelchair"],stroller:["Stroller","Baby stroller"],
+find:["See vehicles","Gaadi dekhein"],demand:["High demand","Zyada maang"],none:["No verified vehicle covers this route and date","Is route aur tareekh ke liye koi verified gaadi nahi"],
+PAX:["Too many passengers","Yatri zyada hain"],LUGGAGE:["Luggage does not fit","Saman nahi aayega"],WEIGHT:["Luggage too heavy","Saman ka vazan zyada"],NODRIVER:["No verified driver with permit","Permit wala verified driver nahi"],
+full:["Boot almost full","Boot lagbhag bhar jayega"],cheap:["Cheapest","Sabse sasta"],fit:["Best fit","Sahi fit"],comfy:["Most comfortable","Sabse aaramdayak"],
+fare:["Fare breakdown","Kiraya ka hisaab"],base:["Base fare","Base kiraya"],distance:["Distance","Doori"],allow:["Driver allowance","Driver bhatta"],surge:["Surge","Surge"],wait:["Waiting","Waiting"],gst:["GST (example)","GST (example)"],tolls:["Tolls (estimate)","Toll (andaaza)"],permit:["Permit / border tax","Permit / border tax"],discount:["Discount","Chhoot"],total:["Total","Kul"],
+policy:["Waiting: 10 min free, then ₹3/min.","Waiting: 10 minute free, phir ₹3/minute."],accept:["I accept the surge","Surge manzoor hai"],coupon:["Coupon (SAFAR500)","Coupon (SAFAR500)"],pay:["Payment","Bhugtan"],lock:["Quote locked for","Kiraya lock"],confirm:["Confirm booking","Booking pakki karein"],expired:["Quote expired. Search again.","Quote khatam. Dobara khojein."],back:["Back","Wapas"],
+notrip:["No trip yet","Abhi koi trip nahi"],requested:["Waiting for driver (open Driver tab)","Driver ka intezaar (Driver tab kholein)"],accepted:["Driver is coming","Driver aa raha hai"],arrived:["Driver arrived. Give your OTP.","Driver pahunch gaya. OTP batayein."],ontrip:["On trip","Safar jaari"],completed:["Trip completed","Safar poora"],cancelled:["Cancelled","Cancel ho gayi"],nodriver:["No driver accepted. Try another vehicle.","Kisi driver ne accept nahi kiya. Doosri gaadi chunein."],
+otp:["Trip OTP","Trip OTP"],cancel:["Cancel trip","Trip cancel karein"],before:["Hours before pickup","Pickup se kitne ghante pehle"],fee:["Cancellation fee","Cancel charge"],yes:["Yes, cancel","Haan, cancel"],
+share:["Share trip","Trip share karein"],shared:["Demo only: a real app would create an expiring tracking link.","Sirf demo: asli app yahan expire hone wala tracking link banayegi."],
+sos:["Hold 3 seconds for SOS","SOS ke liye 3 second dabayein"],count:["SOS sends in","SOS jayega"],stop:["Cancel SOS","SOS rokein"],sent:["Demo incident created in Admin. No one was contacted. In an emergency call 112.","Demo incident Admin mein bana. Kisi ko khabar nahi gayi. Emergency mein 112 par call karein."],
+ok:["Are you OK? The taxi left the route.","Aap theek hain? Taxi raste se hati hai."],imok:["I am OK","Main theek hoon"],
+payNow:["Pay (demo)","Bhugtan karein (demo)"],paid:["Marked paid (demo)","Paid (demo)"],rate:["Rate your driver","Driver ko rating dein"],
+ask:["Ask about cabs, fare, luggage","Cab, kiraya, saman ke baare mein poochhein"],send:["Ask","Poochhein"]};
+const ROUTES=[["Bhopal","Indore",190,["MP"],250,0],["Bhopal","Mumbai",780,["MP","MH"],1450,600],["Indore","Pune",590,["MP","MH"],950,500],["Bhopal","Sanchi",50,["MP"],0,0],["Delhi","Jaipur",280,["DL","HR","RJ"],400,400]];
+const cats=structuredClone(E.CATS),cfg={...E.CFG};
+const today=new Date().toLocaleDateString("en-CA"),plus=n=>new Date(Date.now()+n*864e5).toLocaleDateString("en-CA");
+const S={lang:1,role:0,page:"book",step:"form",f:{route:0,type:"one",date:plus(2),ret:plus(3),time:"06:00",pax:2,small:0,medium:2,large:0,kg:30,wheelchair:false,stroller:false,coupon:"",pay:"UPI",ratio:1,accept:false,hours:30,reason:"",otp:""},
+q:null,b:null,hist:[],bot:[],err:"",askCancel:false,share:false,sos:null,adm:"dash",arole:"Super Admin",audit:[],inc:[]};
+const f=S.f,t=k=>D[k][S.lang],$=id=>document.getElementById(id);
+const rs=n=>(n<0?"− ₹":"₹")+Math.abs(Math.round(n)).toLocaleString("en-IN");
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const row=(a,b)=>`<div class="r"><span class="m">${a}</span><b>${b}</b></div>`;
-const btn=(a,t,i="",cl="go")=>`<button class="${cl}" data-a="${a}" data-i="${i}">${t}</button>`;
-const ghost=(a,t)=>`<button class="go" style="background:none;color:var(--fg)" data-a="${a}">${t}</button>`;
-const map=p=>`<svg class="map" viewBox="0 0 360 170" role="img" aria-label="Demo route map"><path d="M0 40H360M0 120H360M80 0V170M260 0V170" stroke="var(--line)" stroke-width="8" fill="none"/><path id="path" d="M30 135C100 135 90 55 180 75S270 120 325 35" stroke="var(--acc)" stroke-width="5" fill="none"/><circle cx="30" cy="135" r="8" fill="var(--acc)"/><circle cx="325" cy="35" r="8" fill="var(--red)"/><text x="18" y="160" font-size="12" fill="var(--fg)">${trips[s.bk.t][0]}</text><text x="345" y="20" text-anchor="end" font-size="12" fill="var(--fg)">${trips[s.bk.t][1]}</text><g id="car"><circle r="13" fill="var(--sun)"/><text text-anchor="middle" y="4" font-size="9" font-weight="700" fill="#2b2000">TAXI</text></g></svg>`;
-function place(){const p=$("path");if(!p||!s.bk)return;const q=p.getPointAtLength(p.getTotalLength()*s.bk.p/100);$("car").setAttribute("transform",`translate(${q.x},${q.y})`)}
-const stage=()=>{const b=s.bk;return b.state=="new"?"Driver ke accept karne ka intezaar (Driver tab kholein)":b.state=="acc"?"Driver aa raha hai. Driver tab se trip start karein.":b.state=="run"?`Safar jaari: ${b.p}% · lagbhag ${Math.ceil(b.km*(100-b.p)/100)} km baaki`:"Manzil aa gayi."};
-function home(){return `<div class="hero"><h2>India ghoomiye, apni taxi mein</h2><p>Outstation, round trip aur tour package</p><svg viewBox="0 0 300 70" aria-hidden="true"><path d="M0 70 55 20 100 70 160 8 225 70 260 35 300 70Z" fill="#ffffff2e"/><circle cx="262" cy="14" r="10" fill="#f2b705"/></svg></div>
-<div class="c"><label>Route<select id="t">${trips.map((x,i)=>`<option value="${i}" ${i==s.t?"selected":""}>${name(i)} (${x[2]} km)</option>`).join("")}</select></label><label>Trip<select id="r"><option value="0">One way</option><option value="1" ${s.round?"selected":""}>Round trip</option></select></label><label>Date<input id="d" type="date" value="${s.date}"></label>${btn("cars","Gaadi dekhein")}</div>
-<h2>Tour packages</h2><div class="pk">${packs.map((p,i)=>`<button data-a="pack" data-i="${i}"><span class="art"></span><b>${p[0]}</b><small>${p[2]} · ${trips[p[1]][0]} se</small></button>`).join("")}</div>`}
-function book(){
- if(s.step=="pack"){const p=packs[s.pk];return `<div class="c"><h2 style="margin-top:0">${p[0]}</h2><ol>${p[3].map(x=>`<li>${x}</li>`).join("")}</ol>${btn("usepack","Gaadi chunein")}${ghost("home","Wapas")}</div>`}
- if(s.step=="cars")return `<h2>${name(s.t)} · ${km()} km</h2>${cars.map((x,i)=>`<button class="pick ${i==s.c?"on":""}" data-a="car" data-i="${i}"><span class="r"><span><b>${x[0]}</b><br><small>${x[1]} seat · AC · ${rs(x[2])}/km</small></span><b>${rs(bill(i).total)}</b></span></button>`).join("")}
- <div class="chips">${Object.keys(ex).map(k=>btn("add",`${s.add[k]?"✓ ":"+ "}${ex[k][0]} ${rs(ex[k][1])}`,k,s.add[k]?"on":"")).join("")}${btn("coupon",s.coupon?"✓ SAFAR10 laga":"Coupon SAFAR10","",s.coupon?"on":"")}</div>
- <div class="c">${(b=>row("Kiraya",rs(b.base))+row("Driver allowance",rs(b.da))+row("Extra",rs(b.add))+row("Discount","− "+rs(b.off))+row("GST 5% (example)",rs(b.gst))+row("Total",rs(b.total)))(bill())}<p class="m">Toll aur parking alag.</p><label>Payment<select id="pay">${["Cash","UPI","Card"].map(x=>`<option ${s.pay==x?"selected":""}>${x}</option>`).join("")}</select></label>${btn("book","Book karein")}${ghost("home","Wapas")}</div>`;
- return home()}
-function trip(){const b=s.bk;if(!b)return `<div class="c"><b>Abhi koi trip nahi</b><p class="m">Home se booking karein.</p></div>`;
- return `<div class="c"><div class="r"><b>${name(b.t)}</b><span class="tag">${{new:"Requested",acc:"Accepted",run:"On trip",done:"Completed"}[b.state]}</span></div>${map()}<p class="m" id="st">${stage()}</p>${row("Gaadi",b.car)}${row("Driver","Ramesh (example)")}${row("Fare",rs(b.total)+" · "+b.pay)}${row("Trip OTP","4821")}
- ${b.state=="done"?`<h2>Driver ko rating dein</h2><div class="chips">${[1,2,3,4,5].map(n=>btn("star",n<=s.stars?"★":"☆",n,n<=s.stars?"on":"")).join("")}</div>`:`<h2>Driver se chat (demo)</h2>${s.chat.map(m=>`<div class="msg">${m}</div>`).join("")}<div class="chips">${["Kahan ho?","Gate par aaiye"].map(q=>btn("chat",q,q,"")).join("")}</div>${btn("sos","SOS","","sos")}<p class="m">${s.msg}</p>`}</div>`}
-function history(){return `<h2>Meri trips</h2>${s.hist.length?s.hist.map(b=>`<div class="c">${row(name(b.t),rs(b.total))}<p class="m">${b.car} · ${b.date||"Date nahi chuni"}</p></div>`).join(""):`<div class="c"><p class="m">Poori hui trip yahan dikhegi.</p></div>`}`}
-function customer(){const pg={home:()=>s.step=="search"?home():book(),trip,history,bot}[s.page]();return `<div class="bn">${[["home","Home"],["trip","Live trip"],["history","History"],["bot","AI Help"]].map(x=>btn("page",x[1],x[0],s.page==x[0]?"on":"")).join("")}</div>${pg}`}
-const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const cityAlias={Bhopal:["bhopal","भोपाल"],Indore:["indore","इंदौर"],Jaipur:["jaipur","जयपुर"],Delhi:["delhi","dilli","दिल्ली"]};
-const carAlias={Hatchback:["hatchback"],Sedan:["sedan"],SUV:["suv"],Traveller:["traveller","traveler"]};
-const find=(map,q)=>Object.keys(map).find(k=>map[k].some(w=>q.includes(w)));
-function free(city,car){const b=s.bk,used=b&&b.state!="done"&&trips[b.t][0]==city&&b.car==car?1:0;return Math.max(0,KB.fleet[city][car]-used)}
-function answer(text){const q=text.toLowerCase(),words=q.split(/[^a-z]+/),city=find(cityAlias,q),car=find(carAlias,q);
- const hit=KB.faq.map(f=>[f.k.filter(k=>words.includes(k)).length,f.a]).sort((a,b)=>b[0]-a[0])[0];
- const avail=/avail|avl|khali|milegi|milega|cab|taxi|gaadi|gadi/.test(q);
- if(hit[0]&&!(city&&(avail||car)))return hit[1];
- if(city){const list=(car?[car]:Object.keys(carAlias)).map(c=>`${c}: ${free(city,c)?free(city,c)+" available":"available nahi"}`);return `${city} mein abhi (demo data): ${list.join(", ")}. Date ke hisaab se check nahi hota.`}
- if(avail||car)return "Kis shehar mein cab chahiye? Demo data: "+Object.keys(KB.fleet).join(", ")+". Doosre shehar ka data nahi hai.";
- return "Iska jawab mere data mein nahi hai. Cab availability, kiraya, payment, cancellation, package ya safety poochhein."}
-async function ask(text){text=text.trim().slice(0,200);if(!text)return;s.bot.push(["Aap",text]);let a;
- if(BOT_URL){try{const r=await fetch(BOT_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:text})});if(!r.ok)throw 0;a=(await r.json()).answer}catch(e){a="(Server se jawab nahi mila, demo data se) "+answer(text)}}else a=answer(text);
- s.bot.push(["Bot",a]);draw();const i=$("q");if(i)i.focus()}
-function bot(){return `<div class="c"><h2 style="margin-top:0">Cab availability bot</h2>${s.bot.map(m=>`<div class="msg"><b>${m[0]}:</b> ${esc(m[1])}</div>`).join("")}<div class="chips">${["Bhopal me SUV available hai?","Jaipur me cab hai?","Cancel kaise kare?"].map(x=>btn("ask",x,x,"")).join("")}</div><form id="f"><label>Sawal likhein<input id="q" maxlength="200" autocomplete="off"></label><button class="go">Poochhein</button></form></div>`}
-document.addEventListener("submit",e=>{e.preventDefault();if(e.target.id=="f")ask($("q").value)});
-function driver(){const b=s.bk,done=s.hist.reduce((a,x)=>a+x.total*.8,0);
- return `<div class="c r"><span><b>Ramesh (example)</b><br><small>${s.on?"Online":"Offline"}</small></span>${btn("duty",s.on?"Offline jayein":"Online aayein","","")}</div><div class="c">${row("Is demo ki kamai",rs(done))}${row("Trips",s.hist.length)}</div>${!s.on?"":!b||b.state=="done"?`<div class="c"><p class="m">Nayi request nahi hai. Customer tab se booking karein.</p></div>`:`<div class="c"><b>${b.state=="new"?"Nayi booking request":"Current trip"}</b>${row("Route",name(b.t))}${row("Distance",b.km+" km")}${row("Driver ko (80%)",rs(b.total*.8))}${map()}<p class="m" id="st">${stage()}</p>${b.state=="new"?btn("acc","Accept")+ghost("rej","Reject"):b.state=="acc"?`<label>Customer ka OTP (4821)<input id="otp" inputmode="numeric" maxlength="4"></label>${btn("start","Trip start karein")}<p class="m">${s.msg}</p>`:""}</div>`}`}
-function admin(){const w=[12,18,15,22,19,31,28],extra=s.hist.reduce((a,x)=>a+x.total,0);
- return `<div class="pk">${[["Bookings aaj",28+s.hist.length],["Active taxi",12],["Fare aaj",rs(64200+extra)],["Commission 20%",rs((64200+extra)*.2)]].map(x=>`<div class="c" style="margin:0"><small>${x[0]}</small><b style="font-size:20px">${x[1]}</b></div>`).join("")}</div>
- <h2>Hafte ki bookings (example)</h2><div class="c bars">${w.map((n,i)=>`<div>${n}<i style="height:${n*3}px"></i>${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][i]}</div>`).join("")}</div>
- <h2>Rate control</h2><div class="c">${cars.map((x,i)=>`<div class="r" style="margin:5px 0"><span>${x[0]} · ${rs(x[2])}/km</span><span>${btn("rate","−",i+":-1","")} ${btn("rate","+",i+":1","")}</span></div>`).join("")}</div>
- <h2>Driver approval</h2>${["Suresh · Sedan","Imran · SUV"].map((n,i)=>`<div class="c r"><span>${n}<br><small>Example driver</small></span>${btn("ok",s.ok[i]?"Approved":"Approve",i,s.ok[i]?"on":"")}</div>`).join("")}`}
-function draw(){$("nav").innerHTML=["Customer","Driver","Admin"].map((n,i)=>btn("tab",n,i,i==s.tab?"on":"")).join("");$("v").innerHTML=[customer,driver,admin][s.tab]();place()}
-function run(){clearInterval(timer);timer=setInterval(()=>{const b=s.bk;b.p+=5;if(b.p>=100){clearInterval(timer);b.state="done";s.hist.unshift(b);draw()}else{place();if($("st"))$("st").textContent=stage()}},1000)}
-document.addEventListener("click",e=>{const el=e.target.closest("[data-a]");if(!el)return;const a=el.dataset.a,v=el.dataset.i,i=+v;
- if($("pay"))s.pay=$("pay").value;
- if(a=="tab"){s.tab=i;s.msg=""}
- if(a=="page"){s.page=v;s.step="search"}
- if(a=="home")s.step="search";
- if(a=="cars"){s.t=+$("t").value;s.round=$("r").value=="1";s.date=$("d").value;s.step="cars"}
- if(a=="pack"){s.pk=i;s.step="pack"}
- if(a=="usepack"){s.t=packs[s.pk][1];s.round=true;s.step="cars"}
- if(a=="car")s.c=i;if(a=="add")s.add[v]=!s.add[v];if(a=="coupon")s.coupon=!s.coupon;
- if(a=="book"){if(s.bk&&s.bk.state=="run")clearInterval(timer);s.bk={t:s.t,km:km(),car:cars[s.c][0],total:bill().total,pay:s.pay,date:s.date,state:"new",p:0};s.chat=[];s.stars=0;s.msg="";s.page="trip";s.step="search"}
- if(a=="chat")s.chat.push("Aap: "+v,"Driver (auto reply): "+(v=="Kahan ho?"?"5 minute mein pahunch raha hoon.":"Ji, aa raha hoon."));
- if(a=="ask"){ask(v);return}
- if(a=="star")s.stars=i;
- if(a=="sos")s.msg="Demo: kuch nahi bheja gaya. Asli app mein helpline ko location jayegi.";
- if(a=="duty")s.on=!s.on;
- if(a=="acc"){s.bk.state="acc";s.msg=""}
- if(a=="rej"){s.bk=null}
- if(a=="start"){if($("otp").value=="4821"){s.bk.state="run";s.msg="";run()}else s.msg="OTP galat hai. 4821 likhein."}
- if(a=="rate"){const[c,d]=v.split(":").map(Number);cars[c][2]=Math.max(5,cars[c][2]+d)}
- if(a=="ok")s.ok[i]=true;
+const B=(a,txt,v="",cl="",dis="")=>`<button class="${cl}" data-a="${a}" data-v="${v}" ${dis}>${txt}</button>`;
+const inp=(k,label,type="text",extra="")=>`<label>${label}<input id="${k}" data-k="${k}" type="${type}" value="${esc(f[k])}" ${extra}></label>`;
+const sel=(k,label,opts)=>`<label>${label}<select id="${k}" data-k="${k}">${opts.map(o=>`<option value="${o[0]}" ${String(f[k])==String(o[0])?"selected":""}>${o[1]}</option>`).join("")}</select></label>`;
+const chk=(k,label)=>`<label><input type="checkbox" id="${k}" data-k="${k}" ${f[k]?"checked":""}>${label}</label>`;
+const card=x=>`<div class="c">${x}</div>`;
+const log=(a)=>S.audit.unshift(`${new Date().toLocaleTimeString("en-IN")} · ${S.role==2?S.arole:["Customer","Driver"][S.role]} · ${a}`);
+const rt=()=>ROUTES[f.route];
+const days=()=>f.type=="round"?Math.max(1,Math.round((new Date(f.ret)-new Date(f.date))/864e5)+1):1;
+const endDate=()=>f.type=="round"?f.ret:f.date;
+const vehicles=cat=>E.findVehicles(KB.vehicles.filter(v=>v.city==rt()[0]),cat,rt()[3],endDate()).filter(v=>!(S.b&&S.b.v.id==v.id&&["requested","accepted","arrived","ontrip"].includes(S.b.state)));
+function mkQuote(cat){const r=rt(),rd=f.type=="round";return E.quote({cat,type:f.type,km:r[2]*(rd?2:1),days:days(),hour:+f.time.split(":")[0],tolls:r[4]*(rd?2:1),permit:r[5]*(rd&&r[5]?1.6:1),mult:E.surge(+f.ratio,cfg),coupon:f.coupon.trim().toUpperCase()},cats,cfg)}
+const bill=q=>["base","distance","allow","surge","wait","gst","tolls","permit","discount"].filter(k=>q[k]).map(k=>row(t(k)+(k=="distance"?` (${q.km} km)`:""),rs(k=="discount"?-q[k]:q[k]))).join("")+row(t("total"),rs(q.total));
+function form(){return card(sel("route",t("from"),ROUTES.map((r,i)=>[i,`${r[0]} → ${r[1]} (${r[2]} km)`]))+`<div class="g">${sel("type",t("type"),[["one",t("one")],["round",t("round")]])}${inp("time",t("time"),"time")}${inp("date",t("date"),"date",`min="${today}"`)}${f.type=="round"?inp("ret",t("ret"),"date",`min="${f.date}"`):""}${["pax","small","medium","large"].map(k=>inp(k,t(k),"number",`min="${k=="pax"?1:0}" max="12"`)).join("")}${inp("kg",t("kg"),"number",'min="0"')}${sel("ratio",t("demand"),[[1,"Normal"],[1.8,"Busy (R 1.8)"],[5,"Peak (R 5)"]])}</div>${chk("wheelchair",t("wheelchair"))}${chk("stroller",t("stroller"))}${S.err?`<p class="err">${S.err}</p>`:""}${B("find",t("find"),"","go")}`)}
+function list(){const req={pax:+f.pax,small:+f.small,medium:+f.medium,large:+f.large,kg:+f.kg,special:["wheelchair","stroller"].filter(k=>f[k])};
+ const all=Object.keys(cats).map(c=>{const e=E.eligible(c,req,cats),vs=vehicles(c),q=mkQuote(c);return{c,e,vs,q,ok:e.ok&&vs.length}});
+ const ok=all.filter(x=>x.ok),tag={};if(ok.length){const by=fn=>[...ok].sort((a,b)=>fn(a)-fn(b))[0].c;const add=(c,k)=>(tag[c]=tag[c]||[]).push(t(k));add(by(x=>x.q.total),"cheap");add(by(x=>Math.abs(x.e.use-.75)),"fit");add(by(x=>x.e.use),"comfy")}
+ return `<h2>${rt()[0]} → ${rt()[1]} · ${rt()[3].join(", ")}</h2>${ok.length?"":card(`<b>${t("none")}</b>`)}${all.sort((a,b)=>b.ok-a.ok||a.q.total-b.q.total).map(x=>card(`<div class="r"><div><b>${cats[x.c].name}</b><br><small>${cats[x.c].pax} seat · ${x.ok?`ETA ${x.vs[0].eta} min · ★${x.vs[0].rating}`:t(x.e.ok?"NODRIVER":x.e.reason)}</small></div><b>${rs(x.q.total)}</b></div>${tag[x.c]?`<span class="tag">${tag[x.c].join(" · ")}</span>`:""}${x.ok&&x.e.warn?`<p class="err">${t("full")}</p>`:""}${B("pick",t("fare"),x.c,"go",x.ok?"":"disabled")}`)).join("")}${B("form",t("back"),"","go")}`}
+const left=()=>{const s=Math.max(0,Math.ceil((S.q.exp-Date.now())/1000));return s?`${t("lock")} ${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`:t("expired")};
+function review(){const q=S.q.q,m=E.surge(+f.ratio,cfg);return card(`<h2 style="margin-top:0">${cats[S.q.cat].name}</h2>${bill(q)}<p class="m">${t("policy")}</p><p class="tag" id="left">${left()}</p>${inp("coupon",t("coupon"))}${sel("pay",t("pay"),["UPI","Card","Netbanking","Cash"].map(x=>[x,x]))}${m>1?`<p class="err">${t("demand")}: ${m}×</p>`+chk("accept",t("accept")):""}${B("confirm",t("confirm"),"","go",(m>1&&!f.accept)?"disabled":"")}${B("form",t("back"),"","go")}`)}
+const stTxt=()=>{const b=S.b;return t(b.state)+(b.state=="ontrip"?` · ${b.p}%`:"")+(b.state=="arrived"?` · ${t("wait")} ${b.waitMin} min = ${rs(E.waiting(b.waitMin))}`:"")+(b.state=="requested"?` · ${b.timer}s`:"")};
+function trip(){const b=S.b;if(!b)return card(t("notrip"));const live=["requested","accepted","arrived","ontrip"].includes(b.state);
+ return card(`<div class="r"><b>${b.from} → ${b.to}</b><span class="tag">${b.id}</span></div><p id="st">${stTxt()}</p><div class="bar"><i id="bar" style="width:${b.p}%"></i></div>${["requested","nodriver","cancelled"].includes(b.state)?"":row("Driver",b.v.driver+" ★"+b.v.rating)+row("Vehicle",cats[b.v.cat].name+" · "+b.v.plate)}${["accepted","arrived"].includes(b.state)?row(t("otp"),b.otp):""}${row(t("total"),rs(b.q.total)+" · "+b.pay)}
+ ${b.alert?`<p class="err">${t("ok")}</p>${B("imok",t("imok"),"","go")}`:""}
+ ${live?`${B("share",t("share"),"","go")}${S.share?`<p class="m">${t("shared")}</p>`:""}<button class="sos" id="sosb">${t("sos")}</button><div id="sosx">${sosTxt()}</div>`:""}
+ ${["requested","accepted","arrived"].includes(b.state)?(S.askCancel?sel("hours",t("before"),[[30,"30 h"],[12,"12 h"],[2,"2 h"]])+row(t("fee"),rs(E.cancelFee(b.q,+f.hours,b.state=="arrived")))+B("docancel",t("yes"),"","go"):B("askcancel",t("cancel"),"","go")):""}
+ ${b.state=="cancelled"?row(t("fee"),rs(b.fee)):""}`)+(b.state=="completed"?card(`<h2 style="margin-top:0">${t("fare")}</h2>${bill(b.q)}${b.paid?`<p>${t("paid")}</p>`:B("paid",t("payNow"),"","go")}<h2>${t("rate")}</h2><div class="tabs">${[1,2,3,4,5].map(n=>B("star",n<=b.stars?"★":"☆",n,n<=b.stars?"on":"",'aria-label="'+n+' star"')).join("")}</div>`):"")}
+const sosTxt=()=>!S.sos?"":S.sos.left>0?`<p class="err">${t("count")} ${S.sos.left}s</p>${B("sosstop",t("stop"),"","go")}`:`<p class="err">${t("sent")}</p>`;
+function answer(text){const q=text.toLowerCase(),words=q.split(/[^a-z]+/);
+ const city=["Bhopal","Indore","Delhi"].find(c=>q.includes(c.toLowerCase())||(c=="Delhi"&&q.includes("dilli")));
+ const cat=Object.keys(E.CATS).find(c=>q.includes(c.toLowerCase()))||(q.includes("traveller")?"TRAVELLER":null);
+ const hit=KB.faq.map(x=>[x.k.filter(k=>words.includes(k)).length,x.a]).sort((a,b)=>b[0]-a[0])[0];
+ const av=/avail|avl|khali|milegi|milega|cab|taxi|gaadi|gadi/.test(q);
+ if(hit[0]&&!(city&&(av||cat)))return hit[1];
+ if(city){const on=KB.vehicles.filter(v=>v.city==city&&v.online&&v.kyc=="APPROVED"&&v.docsValidTill>=today&&!(S.b&&S.b.v.id==v.id&&["requested","accepted","arrived","ontrip"].includes(S.b.state)));
+  return `${city} (demo data): `+(cat?[cat]:Object.keys(E.CATS)).map(c=>`${E.CATS[c].name} ${on.filter(v=>v.cat==c).length||"nahi"}`).join(", ")+". Route permit aur tareekh Booking screen par check hote hain."}
+ return av||cat?"Kis shehar mein? Demo data: Bhopal, Indore, Delhi.":"Ye jankari mere data mein nahi hai."}
+async function ask(x){x=x.trim().slice(0,200);if(!x)return;S.bot.push(["Aap",x]);let a;
+ if(BOT_URL){try{const r=await fetch(BOT_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:x})});if(!r.ok)throw 0;a=(await r.json()).answer}catch(e){a="(Server nahi mila) "+answer(x)}}else a=answer(x);
+ S.bot.push(["Bot",a]);draw()}
+function help(){return card(`${S.bot.map(m=>`<div class="msg"><b>${m[0]}:</b> ${esc(m[1])}</div>`).join("")}<div class="tabs">${["Bhopal me SUV available hai?","Waiting charge kya hai?"].map(x=>B("ask",x,x)).join("")}</div><form id="bf"><label>${t("ask")}<input id="bq" maxlength="200" autocomplete="off"></label><button class="go">${t("send")}</button></form>`)}
+function customer(){const pg={book:()=>({form,list,review})[S.step](),trip,hist:()=>S.hist.length?S.hist.map(b=>card(row(`${b.from} → ${b.to}`,rs(b.state=="cancelled"?b.fee:b.q.total))+`<small>${b.id} · ${t(b.state)} · ${b.date}</small>`)).join(""):card(t("notrip")),help}[S.page]();
+ return `<div class="tabs">${["book","trip","hist","help"].map(p=>B("page",t(p),p,S.page==p?"on":"")).join("")}</div>${pg}`}
+function driver(){const b=S.b,done=S.hist.filter(x=>x.state=="completed"),gross=done.reduce((a,x)=>a+x.q.total-x.q.tolls-x.q.permit-x.q.gst,0);
+ const earn=card(row("Trips",done.length)+row("Earnings after 15% commission",rs(gross*.85)));
+ if(!b||!["requested","accepted","arrived","ontrip"].includes(b.state))return earn+card("No active request. Book from the Customer tab.");
+ return earn+card(`<b>${b.v.driver} · ${cats[b.v.cat].name}</b>${row("Route",b.from+" → "+b.to)}${row("Pax / bags",`${b.pax} / ${b.bags}`)}${row("Fare",rs(b.q.total))}<p id="st">${stTxt()}</p><div class="bar"><i id="bar" style="width:${b.p}%"></i></div>
+ ${b.state=="requested"?B("acc","Accept","","go")+B("rej","Reject","","go"):""}${b.state=="accepted"?B("arr","I have arrived","","go"):""}${b.state=="arrived"?`<p class="m">Demo clock: 1 second = 1 minute.</p>${inp("otp",`Customer OTP (demo: ${b.otp})`,"text",'inputmode="numeric" maxlength="4"')}${S.err?`<p class="err">${S.err}</p>`:""}${B("start","Start trip","","go")}`:""}${b.state=="ontrip"?B("dev","Simulate route deviation","","go")+B("end","End trip now","","go"):""}`)}
+const PERM={"Super Admin":["dash","kyc","price","safety","audit"],"KYC Officer":["dash","kyc"],"Finance Admin":["dash","price"],"Safety Admin":["dash","safety"],"Support Officer":["dash"]};
+function admin(){const tabs={dash:"Dashboard",kyc:"KYC",price:"Pricing",safety:"Safety",audit:"Audit"},allowed=PERM[S.arole].includes(S.adm);let body="";
+ if(!allowed)body=card(`<p class="err">403: ${S.arole} cannot open ${tabs[S.adm]}. Attempt logged.</p>`);
+ else if(S.adm=="dash"){const soon=KB.vehicles.filter(v=>v.docsValidTill<=plus(45));body=card(row("Bookings this session",S.hist.length+(S.b&&!S.hist.includes(S.b)?1:0))+row("Online verified vehicles",KB.vehicles.filter(v=>v.kyc=="APPROVED"&&v.online).length)+row("KYC pending",KB.vehicles.filter(v=>v.kyc=="PENDING").length)+row("Open incidents",S.inc.filter(i=>i.open).length))+`<h2>Documents expiring in 45 days</h2>`+card(soon.map(v=>row(v.driver,v.docsValidTill)).join("")||"None")}
+ else if(S.adm=="kyc")body=KB.vehicles.map((v,i)=>card(`<div class="r"><b>${v.driver}</b><span class="tag">${v.kyc}</span></div><small>${v.city} · ${cats[v.cat].name} · permits ${v.permits.join(", ")} · Aadhaar ref ${v.aadhaar}</small>${v.kyc!="APPROVED"?B("kyc","Approve",i+":APPROVED","go"):B("kyc","Suspend (reason needed)",i+":SUSPENDED","go")}${v.kyc=="PENDING"?B("kyc","Reject (reason needed)",i+":REJECTED","go"):""}`)).join(""),body=inp("reason","Reason for reject or suspend")+(S.err?`<p class="err">${S.err}</p>`:"")+body;
+ else if(S.adm=="price")body=card(`<small>Config version ${cfg.version}. Changes apply to new quotes only.</small>${Object.entries(cats).map(([k,c])=>`<label>${c.name}: one-way ₹/km<input type="number" min="1" id="p${k}" data-rate="${k}" value="${c.one[1]}"></label>`).join("")}<label>Surge cap<input type="number" min="1" max="3" step="0.1" id="cap" data-cap="1" value="${cfg.surgeCap}"></label>`);
+ else if(S.adm=="safety")body=S.inc.length?S.inc.map((i,n)=>card(row(i.type,i.open?"OPEN":"Closed")+`<small>${i.when} · ${i.trip}</small>${i.open?B("close","Close incident",n,"go"):""}`)).join(""):card("No incidents.");
+ else body=card(S.audit.map(a=>`<div class="msg">${esc(a)}</div>`).join("")||"No actions yet.");
+ return `<label>Admin role<select id="arole">${Object.keys(PERM).map(r=>`<option ${r==S.arole?"selected":""}>${r}</option>`).join("")}</select></label><div class="tabs">${Object.entries(tabs).map(([k,n])=>B("adm",n,k,S.adm==k?"on":"")).join("")}</div>${body}`}
+function draw(){const a=document.activeElement&&document.activeElement.id;$("sub").textContent=t("sub");document.documentElement.lang=S.lang?"hi-Latn":"en";
+ $("v").innerHTML=`<div class="tabs">${["Customer","Driver","Admin"].map((n,i)=>B("role",n,i,S.role==i?"on":"")).join("")}${B("lang",S.lang?"English":"Hinglish")}</div>`+[customer,driver,admin][S.role]();if(a&&$(a))$(a).focus({preventScroll:true})}
+const finish=()=>{S.b.state="completed";S.b.p=100;S.b.alert=false;S.hist.unshift(S.b);log("Trip "+S.b.id+" completed")};
+setInterval(()=>{const b=S.b;let full=false;
+ if(S.sos&&S.sos.left>0){if(--S.sos.left==0){S.inc.unshift({type:"SOS (critical)",open:true,when:new Date().toLocaleTimeString("en-IN"),trip:b.id});log("SOS incident "+b.id)}if($("sosx"))$("sosx").innerHTML=sosTxt()}
+ if(S.step=="review"&&$("left"))$("left").textContent=left();
+ if(!b)return;
+ if(b.state=="requested"&&--b.timer<=0){nextDriver();full=true}
+ if(b.state=="arrived")b.waitMin++;
+ if(b.state=="ontrip"&&!b.alert){b.p+=2;if(b.p>=100){finish();full=true}}
+ if(full)draw();else{if($("st"))$("st").textContent=stTxt();if($("bar"))$("bar").style.width=b.p+"%"}},1000);
+function nextDriver(){const b=S.b;b.queue.shift();if(b.queue.length){b.v=b.queue[0];b.timer=30;log("Offer moved to "+b.v.driver)}else{b.state="nodriver";log("NO_DRIVER "+b.id)}}
+let hold;const release=()=>clearTimeout(hold);
+const press=e=>{if(e.target.id!="sosb"||S.sos&&S.sos.left>0)return;release();hold=setTimeout(()=>{S.sos={left:10};$("sosx").innerHTML=sosTxt()},3000)};
+document.addEventListener("pointerdown",press);["pointerup","pointercancel"].forEach(n=>document.addEventListener(n,release));
+document.addEventListener("keydown",e=>{if((e.key=="Enter"||e.key==" ")&&!e.repeat)press(e)});document.addEventListener("keyup",release);
+document.addEventListener("contextmenu",e=>{if(e.target.id=="sosb")e.preventDefault()});
+document.addEventListener("input",e=>{const k=e.target.dataset.k;if(k)f[k]=e.target.type=="checkbox"?e.target.checked:e.target.value});
+document.addEventListener("change",e=>{const x=e.target,k=x.dataset.k;
+ if(x.id=="arole"){S.arole=x.value;if(!PERM[S.arole].includes(S.adm))S.adm="dash";draw()}
+ if(x.dataset.rate){cats[x.dataset.rate].one[1]=Math.max(1,+x.value||1);cfg.version++;log(`Rate ${x.dataset.rate} = ${cats[x.dataset.rate].one[1]}`);draw()}
+ if(x.dataset.cap){cfg.surgeCap=Math.min(3,Math.max(1,+x.value||1));cfg.version++;log("Surge cap = "+cfg.surgeCap);draw()}
+ if(k=="coupon"){S.q.q=mkQuote(S.q.cat);draw()}
+ if(["type","accept","hours"].includes(k))draw()});
+document.addEventListener("submit",e=>{e.preventDefault();if(e.target.id=="bf")ask($("bq").value)});
+document.addEventListener("click",e=>{const el=e.target.closest("[data-a]");if(!el)return;const a=el.dataset.a,v=el.dataset.v,b=S.b;S.err="";
+ if(a=="role")S.role=+v;if(a=="lang")S.lang=1-S.lang;if(a=="page")S.page=v;if(a=="form")S.step="form";
+ if(a=="find"){if(!f.date||f.date<today||(f.type=="round"&&!(f.ret>=f.date))||!f.time||!(+f.pax>=1))S.err=S.lang?"Tareekh, samay aur yatri sahi bharein.":"Enter a valid date, time and passengers.";else S.step="list"}
+ if(a=="pick"){S.q={cat:v,q:mkQuote(v),exp:Date.now()+6e5};f.accept=false;S.step="review"}
+ if(a=="confirm"){const vs=vehicles(S.q.cat);if(b&&["requested","accepted","arrived","ontrip"].includes(b.state))S.err="Active trip",S.page="trip";else if(Date.now()>S.q.exp||!vs.length)S.step="form",S.err=t("expired");else{S.b={id:"BK-"+(101+S.hist.length),from:rt()[0],to:rt()[1],date:f.date,q:S.q.q,pay:f.pay,pax:f.pax,bags:+f.small+ +f.medium+ +f.large,queue:vs,v:vs[0],state:"requested",timer:30,waitMin:0,p:0,otp:String(1000+Math.floor(Math.random()*9000)),stars:0};S.sos=null;S.share=S.askCancel=false;f.otp="";S.page="trip";S.step="form";log("Booking "+S.b.id)}}
+ if(a=="acc"){b.state="accepted";log("Accepted "+b.id)}if(a=="rej")nextDriver();if(a=="arr")b.state="arrived";
+ if(a=="start"){if(f.otp==b.otp){const w=E.waiting(b.waitMin),extra=w+Math.round(w*cfg.gst);b.q={...b.q,wait:w,gst:b.q.gst+Math.round(w*cfg.gst),total:b.q.total+extra};b.state="ontrip";S.askCancel=false}else S.err="Wrong OTP"}
+ if(a=="dev"){b.alert=true;S.inc.unshift({type:"Route deviation",open:true,when:new Date().toLocaleTimeString("en-IN"),trip:b.id});log("Deviation "+b.id)}
+ if(a=="imok")b.alert=false;if(a=="end")finish();if(a=="share")S.share=true;if(a=="sosstop")S.sos=null;
+ if(a=="askcancel")S.askCancel=true;if(a=="docancel"){b.fee=E.cancelFee(b.q,+f.hours,b.state=="arrived");b.state="cancelled";S.sos=null;S.hist.unshift(b);log("Cancelled "+b.id)}
+ if(a=="paid")b.paid=true;if(a=="star")b.stars=+v;if(a=="ask"){ask(v);return}
+ if(a=="adm"){S.adm=v;if(!PERM[S.arole].includes(v))log("403 denied: "+v)}
+ if(a=="kyc"){const[i,st]=v.split(":");if(st!="APPROVED"&&!f.reason.trim())S.err="Write a reason first.";else{KB.vehicles[i].kyc=st;log(`KYC ${st} ${KB.vehicles[i].id} ${st!="APPROVED"?f.reason:""}`);f.reason=""}}
+ if(a=="close"){S.inc[v].open=false;log("Incident closed")}
  draw()});
 draw();
 </script>
